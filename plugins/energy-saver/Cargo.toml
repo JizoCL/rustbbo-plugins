@@ -1,0 +1,31 @@
+[package]
+name = "energy-saver"
+version = "2.3.0"
+edition = "2024"
+authors = ["Jizo (habbo.es)"]
+publish = false
+
+[package.metadata.plugin]
+icon = "icon.png"
+category = "tools"
+name = { es = "Energy Saver", en = "Energy Saver" }
+description = { es = "Limita el juego a 30 FPS y a 5 FPS cuando estás ausente. El modo máximo también oculta mascotas y reduce animaciones.", en = "Caps the game at 30 FPS and 5 FPS when away. Max mode also hides pets and reduces animations." }
+details = { es = "Escribe el comando en el chat y pulsa Enter. Solo tú verás la confirmación.\n\n:eco mantiene las animaciones y los efectos normales. Cuando tu avatar aparece como ausente, el límite baja de 30 a 5 FPS. Al volver, sube a 30 FPS.\n\n:ecomax usa los mismos límites y oculta las mascotas, los bailes y los efectos de otros jugadores y bots. Tu avatar conserva sus efectos. Solo cambia lo que ves tú.\n\nPara cambiar de modo, escribe el otro comando. Para apagar el ahorro, repite el comando activo. Si usas el normal, repite :eco. Si usas el máximo, repite :ecomax.\n\nEl plugin empieza apagado en cada sesión.", en = "Type :eco in chat for 30 FPS while active and 5 FPS while away. Use :ecomax for the same limits plus hidden pets and reduced dances and effects on other players and bots. Repeat the active command to turn it off or enter the other one to switch. Starts off each session." }
+
+[package.metadata.plugin.permissions]
+users = { es = "Para detectar cuándo tu avatar pasa a estar ausente o vuelve", en = "Detect when your avatar goes away or returns" }
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+plugins = { git = "https://github.com/michyaraque/rustbbo", tag = "v1.4.0" }
+
+[workspace]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
