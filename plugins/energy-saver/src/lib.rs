@@ -1,5 +1,7 @@
 use plugins::prelude::*;
 
+const IDLE_DELAY: Duration = Duration::from_secs(30);
+
 #[plugin]
 struct EnergySaver {
     #[skip]
@@ -8,12 +10,30 @@ struct EnergySaver {
     maximum: bool,
     #[skip]
     away: bool,
+    #[skip]
+    activity: Timer,
 }
 
 impl EnergySaver {
     fn apply_cap(&self) {
-        let fps = if self.away { 5 } else { 30 };
+        let fps = if self.away && !self.activity.is_running() { 5 } else { 30 };
         Camera.limit_fps(self.enabled.then_some(fps));
+    }
+
+    fn interacted(&mut self) {
+        if !self.enabled {
+            return;
+        }
+        // Keep recent input across an away event, even if the avatar hasn't moved.
+        let wake = self.away && !self.activity.is_running();
+        self.activity.after(IDLE_DELAY, |plugin: &mut Self| {
+            if plugin.enabled && plugin.away {
+                Camera.limit_fps(Some(5));
+            }
+        });
+        if wake {
+            self.apply_cap();
+        }
     }
 
     fn set_away(&mut self, away: bool) {
@@ -30,6 +50,7 @@ impl EnergySaver {
             Scenery.clean_all();
         }
         if stop {
+            self.activity.stop();
             self.enabled = false;
             self.maximum = false;
             self.away = false;
@@ -58,6 +79,14 @@ impl EnergySaver {
 
 #[events]
 impl Events for EnergySaver {
+    fn key_pressed(&mut self) {
+        self.interacted();
+    }
+
+    fn click(&mut self) {
+        self.interacted();
+    }
+
     fn user_away(&mut self, event: &UserAway) {
         if event.user.is_me {
             self.set_away(event.is_away);
@@ -65,6 +94,7 @@ impl Events for EnergySaver {
     }
 
     fn room_left(&mut self) {
+        self.activity.stop();
         self.set_away(false);
     }
 
@@ -77,7 +107,7 @@ impl Events for EnergySaver {
 
 #[actions]
 impl EnergySaver {
-    /// Toggle Eco Mode (30 FPS while active, 5 when away).
+    /// Toggle Eco Mode (30 FPS during use, 5 when away and idle).
     #[command("eco")]
     fn standard(&mut self) {
         self.toggle(false);
@@ -137,5 +167,53 @@ mod tests {
         client.command("ecomax");
         assert!(client.did(|| Scenery.clean_all()));
         assert!(client.did(|| Camera.limit_fps(None)));
+    }
+
+    #[test]
+    fn input_wakes_both_modes_and_resets_the_deadline() {
+        for mode in ["eco", "ecomax"] {
+            let mut client = Client::with(EnergySaver::default());
+            client.command(mode);
+            client.happens(presence(true, true));
+            client.forget();
+            client.press(Key::F6);
+            assert!(client.did(|| Camera.limit_fps(Some(30))));
+            client.wait(Duration::from_secs(25));
+            client.click_tile((2, 3));
+            client.forget();
+            client.wait(Duration::from_secs(29));
+            assert!(!client.did(|| Camera.limit_fps(Some(5))));
+            client.wait(Duration::from_secs(1));
+            assert!(client.did(|| Camera.limit_fps(Some(5))));
+            client.forget();
+            client.click_tile((2, 3));
+            assert!(client.did(|| Camera.limit_fps(Some(30))));
+        }
+    }
+
+    #[test]
+    fn recent_input_prevents_slowdown_and_return_cancels_it() {
+        let mut client = Client::with(EnergySaver::default());
+        client.command("eco");
+        client.press(Key::F6);
+        client.happens(presence(true, true));
+        assert!(!client.did(|| Camera.limit_fps(Some(5))));
+        client.happens(presence(true, false));
+        client.wait(IDLE_DELAY);
+        assert!(!client.did(|| Camera.limit_fps(Some(5))));
+    }
+
+    #[test]
+    fn no_pending_cap_after_disable() {
+        let mut client = Client::with(EnergySaver::default());
+        client.command("eco");
+        client.happens(presence(true, true));
+        client.press(Key::F6);
+        client.command("eco");
+        client.forget();
+        client.press(Key::F6);
+        client.wait(IDLE_DELAY);
+        assert!(!client.did(|| Camera.limit_fps(Some(5))));
+        assert!(!client.did(|| Camera.limit_fps(Some(30))));
     }
 }

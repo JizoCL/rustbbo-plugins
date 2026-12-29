@@ -1,0 +1,7 @@
+{
+  "Energy Saver disabled": "Enerji tasarrufu kapatıldı",
+  "Eco Mode enabled": "Eco modu açıldı",
+  "Eco Max Mode enabled": "Eco Max modu açıldı",
+  "Toggle Eco Mode (30 FPS during use, 5 when away and idle).": "Eco modunu aç veya kapat (kullanımda 30 FPS, uzaktayken işlem yapılmadığında 5 FPS).",
+  "Toggle Eco Max Mode with fewer animations.": "Daha az animasyon gösteren Eco Max modunu aç veya kapat."
+}

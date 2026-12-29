@@ -1,6 +1,6 @@
 [package]
 name = "energy-saver"
-version = "2.3.0"
+version = "2.4.0"
 edition = "2024"
 authors = ["Jizo (habbo.es)"]
 publish = false
@@ -8,12 +8,50 @@ publish = false
 [package.metadata.plugin]
 icon = "icon.png"
 category = "tools"
-name = { es = "Energy Saver", en = "Energy Saver" }
-description = { es = "Limita el juego a 30 FPS y a 5 FPS cuando estás ausente. El modo máximo también oculta mascotas y reduce animaciones.", en = "Caps the game at 30 FPS and 5 FPS when away. Max mode also hides pets and reduces animations." }
-details = { es = "Escribe el comando en el chat y pulsa Enter. Solo tú verás la confirmación.\n\n:eco mantiene las animaciones y los efectos normales. Cuando tu avatar aparece como ausente, el límite baja de 30 a 5 FPS. Al volver, sube a 30 FPS.\n\n:ecomax usa los mismos límites y oculta las mascotas, los bailes y los efectos de otros jugadores y bots. Tu avatar conserva sus efectos. Solo cambia lo que ves tú.\n\nPara cambiar de modo, escribe el otro comando. Para apagar el ahorro, repite el comando activo. Si usas el normal, repite :eco. Si usas el máximo, repite :ecomax.\n\nEl plugin empieza apagado en cada sesión.", en = "Type :eco in chat for 30 FPS while active and 5 FPS while away. Use :ecomax for the same limits plus hidden pets and reduced dances and effects on other players and bots. Repeat the active command to turn it off or enter the other one to switch. Starts off each session." }
 
-[package.metadata.plugin.permissions]
-users = { es = "Para detectar cuándo tu avatar pasa a estar ausente o vuelve", en = "Detect when your avatar goes away or returns" }
+[package.metadata.plugin.name]
+en = "Energy Saver"
+es = "Energy Saver"
+pt = "Energy Saver"
+de = "Energy Saver"
+fr = "Energy Saver"
+it = "Energy Saver"
+nl = "Energy Saver"
+fi = "Energy Saver"
+tr = "Energy Saver"
+
+[package.metadata.plugin.description]
+en = "Caps the game at 30 FPS during use and 5 FPS when away and idle. Max mode also reduces visual effects."
+es = "Limita el juego a 30 FPS durante el uso y a 5 FPS si estás ausente y sin actividad. El modo máximo también reduce los efectos visuales."
+pt = "Limita o jogo a 30 FPS durante o uso e a 5 FPS quando você está ausente e sem atividade. O modo máximo também reduz os efeitos visuais."
+de = "Begrenzt das Spiel auf 30 FPS bei Nutzung und 5 FPS bei Abwesenheit ohne Eingaben. Der Max-Modus reduziert auch visuelle Effekte."
+fr = "Limite le jeu à 30 FPS en cours d’utilisation et à 5 FPS en cas d’absence sans activité. Le mode Max réduit aussi les effets visuels."
+it = "Limita il gioco a 30 FPS durante l’uso e a 5 FPS in caso di assenza e inattività. La modalità Max riduce anche gli effetti visivi."
+nl = "Beperkt het spel tot 30 FPS bij gebruik en 5 FPS bij afwezigheid zonder activiteit. De Max-modus vermindert ook visuele effecten."
+fi = "Rajoittaa pelin 30 FPS:ään käytön aikana ja 5 FPS:ään, kun olet poissa etkä tee mitään. Max-tila vähentää myös tehosteita."
+tr = "Oyun sırasında sınırı 30 FPS’ye, uzaktayken işlem yapmadığında 5 FPS’ye ayarlar. Max modu görsel efektleri de azaltır."
+
+[package.metadata.plugin.details]
+en = ":eco keeps normal effects. If your avatar is away, the cap drops to 5 FPS after 30 seconds without a detected keypress or click. Either restores 30 FPS, even in windows.\n\n:ecomax also hides pets and suppresses dances and effects on other players and bots. Only your view changes. Repeat the active command to turn it off or use the other to switch. Starts off each session."
+es = ":eco conserva los efectos normales. Si tu avatar está ausente, el límite baja a 5 FPS tras 30 segundos sin detectar teclas ni clics. Cualquier pulsación o clic detectado restablece los 30 FPS, incluso en las ventanas.\n\n:ecomax también oculta las mascotas y suprime los bailes y efectos de otros jugadores y bots. Solo cambia lo que ves tú. Repite el comando activo para apagar el ahorro o usa el otro para cambiar de modo. Cada sesión comienza con el ahorro desactivado."
+pt = ":eco mantém os efeitos normais. Se o avatar estiver ausente, o limite cai para 5 FPS após 30 segundos sem detectar teclas ou cliques. Uma tecla ou um clique detectado restaura os 30 FPS, mesmo nas janelas.\n\n:ecomax também oculta os mascotes e desativa as danças e os efeitos de outros jogadores e bots só na sua tela. Repita o comando ativo para desligar ou use o outro para trocar de modo. A economia começa desativada a cada sessão."
+de = ":eco behält die normalen Effekte bei. Ist dein Avatar abwesend, sinkt das Limit nach 30 Sekunden ohne erkannten Tastendruck oder Klick auf 5 FPS. Jede erkannte Eingabe setzt es wieder auf 30 FPS, auch in Fenstern.\n\n:ecomax blendet zusätzlich Haustiere sowie Tänze und Effekte anderer Spieler und Bots aus. Nur deine Ansicht ändert sich. Wiederhole den aktiven Befehl zum Ausschalten oder nutze den anderen zum Wechseln. Zu Beginn jeder Sitzung ist der Energiesparmodus aus."
+fr = ":eco conserve les effets habituels. Si ton avatar est absent, la limite passe à 5 FPS après 30 secondes sans frappe ni clic détecté. Une frappe ou un clic détecté rétablit les 30 FPS, même dans les fenêtres.\n\n:ecomax masque aussi les animaux, les danses et les effets des autres joueurs et des bots sur ton écran uniquement. Répète la commande active pour désactiver le mode ou utilise l’autre pour en changer. Le mode est désactivé au début de chaque session."
+it = ":eco mantiene gli effetti normali. Se il tuo avatar è assente, il limite scende a 5 FPS dopo 30 secondi senza rilevare tasti o clic. Basta un tasto o un clic rilevato per tornare a 30 FPS, anche nelle finestre.\n\n:ecomax nasconde anche gli animali e disattiva i balli e gli effetti degli altri giocatori e dei bot solo sul tuo schermo. Ripeti il comando attivo per disattivare il risparmio o usa l’altro per cambiare modalità. Il risparmio è disattivato a ogni avvio."
+nl = ":eco behoudt de normale effecten. Als je avatar afwezig is, daalt de limiet naar 5 FPS na 30 seconden zonder waargenomen toetsaanslag of klik. Een herkende toetsaanslag of klik herstelt de 30 FPS, ook in vensters.\n\n:ecomax verbergt ook huisdieren en de dansjes en effecten van andere spelers en bots. Alleen jouw scherm verandert. Herhaal de actieve opdracht om de modus uit te zetten of gebruik de andere om te wisselen. De modus staat aan het begin van elke sessie uit."
+fi = ":eco säilyttää tavalliset tehosteet. Jos hahmosi on poissa, raja laskee 5 FPS:ään, kun näppäinpainalluksia tai napsautuksia ei ole havaittu 30 sekuntiin. Havaittu painallus tai napsautus palauttaa 30 FPS:n rajan myös ikkunoissa.\n\n:ecomax piilottaa lisäksi lemmikit sekä muiden pelaajien ja bottien tanssit ja tehosteet vain omalta näytöltäsi. Poista tila käytöstä toistamalla sama komento tai vaihda tilaa toisella komennolla. Virransäästö on pois käytöstä jokaisen istunnon alussa."
+tr = ":eco normal efektleri korur. Avatarın uzaktaysa ve 30 saniye boyunca tuş basımı veya tıklama algılanmazsa sınır 5 FPS’ye düşer. Pencerelerde bile bir tuş basımı veya tıklama algılandığında sınır 30 FPS’ye döner.\n\n:ecomax ayrıca evcil hayvanları, diğer oyuncuların ve botların danslarını ve efektlerini yalnızca senin ekranında gizler. Kapatmak için etkin komutu tekrarla veya mod değiştirmek için diğer komutu kullan. Enerji tasarrufu her oturumun başında kapalıdır."
+
+[package.metadata.plugin.permissions.users]
+en = "To detect when your avatar goes away or returns"
+es = "Para detectar cuándo tu avatar se ausenta o vuelve"
+pt = "Para detectar quando seu avatar fica ausente ou volta"
+de = "Um zu erkennen, wann dein Avatar abwesend ist oder zurückkehrt"
+fr = "Pour détecter l’absence et le retour de ton avatar"
+it = "Per rilevare quando il tuo avatar si assenta o ritorna"
+nl = "Om te zien wanneer je avatar afwezig is of terugkomt"
+fi = "Jotta hahmosi poissaolo ja paluu voidaan havaita"
+tr = "Avatarının ne zaman uzaklaştığını veya geri döndüğünü algılamak için"
 
 [lib]
 crate-type = ["cdylib"]

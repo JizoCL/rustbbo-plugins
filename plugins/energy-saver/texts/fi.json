@@ -1,0 +1,7 @@
+{
+  "Energy Saver disabled": "Virransäästö poistettu käytöstä",
+  "Eco Mode enabled": "Eco-tila käytössä",
+  "Eco Max Mode enabled": "Eco Max -tila käytössä",
+  "Toggle Eco Mode (30 FPS during use, 5 when away and idle).": "Ota Eco-tila käyttöön tai poista se käytöstä (30 FPS käytön aikana, 5 poissa ollessa ilman toimintaa).",
+  "Toggle Eco Max Mode with fewer animations.": "Ota vähemmän animaatioita näyttävä Eco Max -tila käyttöön tai poista se käytöstä."
+}

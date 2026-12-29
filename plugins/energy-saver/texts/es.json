@@ -2,6 +2,6 @@
   "Energy Saver disabled": "Ahorro de energía desactivado",
   "Eco Mode enabled": "Modo Eco activado",
   "Eco Max Mode enabled": "Modo Eco Max activado",
-  "Toggle Eco Mode (30 FPS while active, 5 when away).": "Activa o apaga el ahorro normal (30 FPS y 5 al ausentarte).",
-  "Toggle Eco Max Mode with fewer animations.": "Activa o apaga el ahorro máximo con menos animaciones."
+  "Toggle Eco Mode (30 FPS during use, 5 when away and idle).": "Activa o desactiva el modo Eco (30 FPS en uso y 5 si estás ausente y sin actividad).",
+  "Toggle Eco Max Mode with fewer animations.": "Activa o desactiva el modo Eco Max con menos animaciones."
 }
